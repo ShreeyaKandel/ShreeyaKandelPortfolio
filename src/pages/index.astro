@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Section from "../components/Section.astro";
 import Icon from "../components/Icon.astro";
-import { site, facts, about, stats, jobs, articleship, skills, education, faq } from "../data/profile";
+import { site, facts, about, stats, jobs, articleship, skills, softSkills, education, faq } from "../data/profile";
 import { rich, asset } from "../lib/text";
 ---
 <Base>
@@ -54,6 +54,8 @@ import { rich, asset } from "../lib/text";
 
     <Section id="skills" title="Skills">
       <dl class="rows">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <h3 class="sub">Strengths colleagues and managers can expect</h3>
+      <ul class="soft">{softSkills.map(([k, v]) => <li><strong>{k}</strong>{v}</li>)}</ul>
     </Section>
 
     <Section id="education" title="Qualification and education">

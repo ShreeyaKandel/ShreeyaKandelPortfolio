@@ -1,4 +1,4 @@
-import { site, about, facts, jobs, articleship, skills, education, faq } from "../data/profile";
+import { site, about, facts, jobs, articleship, skills, softSkills, education, faq } from "../data/profile";
 import { plain, abs } from "./text";
 
 /** Full plain-markdown profile for LLMs and AI search. */
@@ -36,6 +36,10 @@ ${articleship.map(([t, who, what]) => `- **${t}** (${d(who)}): ${what}`).join("\
 ## Skills
 
 ${skills.map(([k, v]) => `- **${k}:** ${v}`).join("\n")}
+
+## Strengths
+
+${softSkills.map(([k, v]) => `- **${k}:** ${v}`).join("\n")}
 
 ## Qualification and education
 

@@ -128,6 +128,17 @@ export const skills = [
   ["Languages", "English (proficient), Nepali (proficient), Hindi (proficient), Norwegian (actively learning, elementary)"],
 ] as const;
 
+export const softSkills = [
+  ["Fast learner", "Moved across Indian, Nepali and Australian tax and reporting rules, and is now learning Norwegian."],
+  ["Enthusiastic and curious", "Keen to pick up new systems, standards and sectors, and to keep improving how work gets done."],
+  ["Attention to detail", "Reconciliations, variance analysis and audit documentation where accuracy matters."],
+  ["Team leadership", "Led audit teams, kick-off meetings and exit meetings as Audit Manager."],
+  ["Clear communication", "Worked directly with Australian clients and wrote audit reports for boards and regulators."],
+  ["Adaptable", "Client work across banking, aviation, hospitality, microfinance, NGOs, manufacturing and insurance."],
+  ["Reliable under deadlines", "Month-end and year-end closes, BAS, GST and TDS filings delivered on time."],
+  ["Integrity and discretion", "Chartered Accountant who works with confidential data and strong internal controls."],
+] as const;
+
 export const education = [
   {
     title: "Chartered Accountant (CA)",
@@ -153,5 +164,5 @@ export const faq = [
 export const knowsAbout = [
   "IFRS financial reporting", "NFRS", "Statutory audit", "Tax audit", "Direct tax",
   "Indirect tax (GST, VAT, TDS)", "Account reconciliations", "Variance analysis", "Internal controls",
-  "Payroll", "Business Activity Statements (Australia)", "Xero", "MYOB", "QuickBooks", "Tally Prime", "Odoo",
+  "Payroll", "Business Activity Statements (Australia)", "Team leadership", "Fast learning", "Attention to detail", "Xero", "MYOB", "QuickBooks", "Tally Prime", "Odoo",
 ];
