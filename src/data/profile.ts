@@ -6,7 +6,7 @@ export const site = {
   name: "Shreeya Kandel",
   title: "Shreeya Kandel | Chartered Accountant, Oslo | IFRS, Audit & Tax",
   description:
-    "Shreeya Kandel is a Chartered Accountant (ICAI) based in Oslo, Norway, with 6+ years in IFRS financial reporting, statutory and tax audit, and indirect tax across Nepal, India and Australia. Currently in Finance at MetLife Nepal. Open to finance, accounting and audit roles in Norway.",
+    "Shreeya Kandel is a Chartered Accountant (ICAI) based in Oslo, Norway, with 6+ years in IFRS financial reporting, statutory and tax audit, and indirect tax across Nepal, India and Australia. Most recently in Finance at MetLife Nepal. Open to finance, accounting and audit roles in Norway.",
   metaDescription:
     "Shreeya Kandel, Chartered Accountant (ICAI) in Oslo, Norway. IFRS reporting, statutory and tax audit, GST and VAT. Open to finance roles in Norway.",
   shortDescription:
@@ -27,13 +27,13 @@ export const links = {
 
 export const facts = [
   ["Based in", "Oslo, Norway"],
-  ["Currently", `Finance, [MetLife Nepal](${links.metlife})`],
+  ["Most recent role", `Finance, [MetLife Nepal](${links.metlife})`],
   ["Looking for", "Finance, reporting, audit and tax roles"],
   ["Languages", "English, Nepali, Hindi, Norwegian (actively learning)"],
 ] as const;
 
 export const about = [
-  "I am a Chartered Accountant ([ICAI](https://www.icai.org/)) in the Finance team at [MetLife Nepal](https://www.metlife.com.np/), working on IFRS reporting, reconciliations, variance analysis and internal controls in a multinational insurance environment.",
+  "I am a Chartered Accountant ([ICAI](https://www.icai.org/)). Most recently I worked in the Finance team at [MetLife Nepal](https://www.metlife.com.np/) on IFRS reporting, reconciliations, variance analysis and internal controls in a multinational insurance environment.",
   "Before that I led statutory audits and tax compliance in Nepal, India and for Australian clients. My clients span banking, construction, manufacturing, hospitality, aviation, microfinance and international NGOs.",
   "I have recently relocated to Oslo and am learning Norwegian. I am looking for a finance team in Norway that values careful reporting, strong controls and clear communication.",
 ];
@@ -49,14 +49,14 @@ export const jobs = [
   {
     role: "Finance",
     org: `[MetLife Nepal](${links.metlife})`,
-    dates: "Aug 2025 – Present",
+    dates: "Aug 2025 – Nov 2026",
     place: "Lalitpur, Nepal",
     points: [
-      "Support financial reporting and compliance processes in a multinational insurance environment.",
-      "Prepare IFRS-compliant financial statements and assist with month-end and year-end closing.",
-      "Conduct account reconciliations and variance analysis to improve reporting accuracy and transparency.",
-      "Strengthen internal control frameworks aligned with global corporate governance standards.",
-      "Assist audits by preparing schedules and documentation and resolving audit queries; contribute to process improvements in financial reporting workflows.",
+      "Supported financial reporting and compliance processes in a multinational insurance environment.",
+      "Prepared IFRS-compliant financial statements and assisted with month-end and year-end closing.",
+      "Conducted account reconciliations and variance analysis to improve reporting accuracy and transparency.",
+      "Strengthened internal control frameworks aligned with global corporate governance standards.",
+      "Assisted audits by preparing schedules and documentation and resolving audit queries; contributed to process improvements in financial reporting workflows.",
     ],
   },
   {

@@ -12,7 +12,7 @@ export const GET = () => {
 - Name: ${site.name}
 - Profession: Chartered Accountant (CA), The Institute of Chartered Accountants of India (ICAI); Final Group II Nov 2022, Group I May 2024
 - Location: Oslo, Norway (recently relocated from Kathmandu, Nepal)
-- Current role: Finance, MetLife Nepal (since Aug 2025)
+- Most recent role: Finance, MetLife Nepal (Aug 2025 to Nov 2026)
 - Seeking: finance, financial reporting, financial controller / finance analyst, audit and tax roles in Norway
 ${skills.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - Contact: ${site.email}
