@@ -29,13 +29,13 @@ export const facts = [
   ["Based in", "Oslo, Norway"],
   ["Most recent role", `Finance, [MetLife Nepal](${links.metlife})`],
   ["Looking for", "Finance, reporting, audit and tax roles"],
-  ["Languages", "English, Nepali, Hindi, Norwegian (actively learning)"],
+  ["Languages", "English (proficient), Norwegian (A2, actively learning), Nepali, Hindi"],
 ] as const;
 
 export const about = [
   "I am a Chartered Accountant ([ICAI](https://www.icai.org/)). Most recently I worked in the Finance team at [MetLife Nepal](https://www.metlife.com.np/) on IFRS reporting, reconciliations, variance analysis and internal controls in a multinational insurance environment.",
   "Before that I led statutory audits and tax compliance in Nepal, India and for Australian clients. My clients span banking, construction, manufacturing, hospitality, aviation, microfinance and international NGOs.",
-  "I have recently relocated to Oslo and am learning Norwegian. I am looking for a finance team in Norway that values careful reporting, strong controls and clear communication.",
+  "I have recently relocated to Oslo. I work professionally in English, am studying Norwegian actively (currently A2) and am looking for a finance team in Norway that values careful reporting, strong controls and clear communication.",
 ];
 
 export const stats = [
@@ -125,11 +125,11 @@ export const skills = [
   ["Tax", "Direct and indirect tax: GST, VAT, TDS, Indian Income Tax, Australian BAS, PAYG and ITR"],
   ["Payroll", "End-to-end payroll, STP reporting, superannuation compliance"],
   ["Software", "Xero, MYOB, QuickBooks, Tally Prime, Odoo, Payroller, Finacle, Flexcube, Busy, Microsoft Excel, Office and PowerPoint"],
-  ["Languages", "English (proficient), Nepali (proficient), Hindi (proficient), Norwegian (actively learning, elementary)"],
+  ["Languages", "English (proficient, working language), Norwegian (A2, actively learning), Nepali and Hindi (proficient)"],
 ] as const;
 
 export const softSkills = [
-  ["Fast learner", "Moved across Indian, Nepali and Australian tax and reporting rules, and is now learning Norwegian."],
+  ["Fast learner", "Moved across Indian, Nepali and Australian tax and reporting rules, and is now actively learning Norwegian (A2)."],
   ["Enthusiastic and curious", "Keen to pick up new systems, standards and sectors, and to keep improving how work gets done."],
   ["Attention to detail", "Reconciliations, variance analysis and audit documentation where accuracy matters."],
   ["Team leadership", "Led audit teams, kick-off meetings and exit meetings as Audit Manager."],
@@ -154,7 +154,8 @@ export const education = [
 
 export const faq = [
   ["Who is Shreeya Kandel?", "A Chartered Accountant ([ICAI](https://www.icai.org/)) in Oslo, Norway, working in IFRS financial reporting, statutory and tax audit, and direct and indirect tax, with experience in Nepal, India and Australia."],
-  ["Where is Shreeya Kandel based?", "Oslo, Norway. She recently relocated from Nepal and is actively learning Norwegian."],
+  ["Where is Shreeya Kandel based?", "Oslo, Norway. She recently relocated from Nepal and is actively learning Norwegian (currently A2)."],
+  ["Can she work in English?", "Yes. English is her proficient working language, used with international and Australian clients and in written audit reports. She is also studying Norwegian actively, currently at A2."],
   ["What roles is she looking for?", "Finance and accounting roles in Norway: financial reporting, finance or financial controller analyst, audit and tax."],
   ["What are her qualifications?", "Chartered Accountant (CA) from the [Institute of Chartered Accountants of India (ICAI)](https://www.icai.org/). Final: Group II November 2022, Group I May 2024."],
   ["Which standards and systems does she know?", "IFRS and NFRS, Indian and Nepali tax law, Australian BAS and PAYG, and systems including Xero, MYOB, QuickBooks, Tally Prime and Odoo."],
