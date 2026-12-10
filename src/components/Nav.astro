@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/profile";
+import { asset } from "../lib/text";
+const items = [["about", "About"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
+---
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">{site.name}<span>Chartered Accountant</span></a>
+    <a class="cv cv-m" href={asset(site.cv)} target="_blank" rel="noopener">CV<b>PDF</b></a>
+    <button class="icon-btn menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><Icon name="menu" /></button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        {items.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        <li class="cv-d"><a class="cv" href={asset(site.cv)} target="_blank" rel="noopener">CV<b>PDF</b></a></li>
+        <li>
+          <button class="icon-btn" type="button" data-theme-cycle aria-label="Theme">
+            <span data-theme-icon="system"><Icon name="monitor" /></span>
+            <span data-theme-icon="light" hidden><Icon name="sun" /></span>
+            <span data-theme-icon="dark" hidden><Icon name="moon" /></span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

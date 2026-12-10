@@ -1,0 +1,122 @@
+---
+import "../styles/global.css";
+import latin from "../assets/fonts/schibsted-latin.woff2?url";
+import { site, knowsAbout } from "../data/profile";
+import { abs, plain } from "../lib/text";
+import { faq } from "../data/profile";
+
+const { title = site.title, description = site.metaDescription, index = true } = Astro.props;
+const photo = abs(site.photo);
+const og = abs(site.ogImage);
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "ProfilePage", "@id": `${site.url}#profilepage`, url: site.url, name: site.title, description: site.description, inLanguage: "en", mainEntity: { "@id": `${site.url}#person` }, dateModified: site.modified },
+    {
+      "@type": "Person", "@id": `${site.url}#person`, name: site.name, givenName: "Shreeya", familyName: "Kandel",
+      jobTitle: "Chartered Accountant (ICAI)", description: site.description, url: site.url, image: photo, email: `mailto:${site.email}`,
+      sameAs: [site.linkedin],
+      homeLocation: { "@type": "Place", name: "Oslo, Norway" },
+      address: { "@type": "PostalAddress", postalCode: "0664", addressLocality: "Oslo", addressCountry: "NO" },
+      nationality: { "@type": "Country", name: "Nepal" },
+      worksFor: { "@type": "Organization", name: "MetLife Nepal", url: "https://www.metlife.com.np/" },
+      hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "Professional qualification", name: "Chartered Accountant (CA)", recognizedBy: { "@type": "Organization", name: "The Institute of Chartered Accountants of India (ICAI)", url: "https://www.icai.org/" } },
+      alumniOf: { "@type": "Organization", name: "The Institute of Chartered Accountants of India", url: "https://www.icai.org/" },
+      knowsLanguage: ["English", "Nepali", "Hindi", "Norwegian"].map((name) => ({ "@type": "Language", name })),
+      hasOccupation: { "@type": "Occupation", name: "Chartered Accountant", occupationLocation: { "@type": "City", name: "Oslo" }, skills: knowsAbout.join(", ") },
+      knowsAbout,
+    },
+    { "@type": "WebSite", "@id": `${site.url}#website`, url: site.url, name: site.name, inLanguage: "en", publisher: { "@id": `${site.url}#person` } },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
+  ],
+};
+---
+<!doctype html>
+<html lang="en-GB" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={index ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex"} />
+    <meta name="geo.region" content="NO-03" />
+    <meta name="geo.placename" content="Oslo, Norway" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={site.url} />
+    <link rel="alternate" type="text/plain" href={abs("llms.txt")} title="LLM summary" />
+    <link rel="alternate" type="text/markdown" href={abs("profile.md")} title="Full profile in Markdown" />
+    <link rel="icon" href={abs("favicon.ico")} sizes="48x48" />
+    <link rel="icon" href={abs("favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={abs("apple-touch-icon.png")} />
+    <link rel="manifest" href={abs("site.webmanifest")} />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Shreeya" />
+    <meta property="profile:last_name" content="Kandel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.shortDescription} />
+    <meta property="og:url" content={site.url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shreeya Kandel, Chartered Accountant in Oslo, Norway" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={site.shortDescription} />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content="Shreeya Kandel, Chartered Accountant in Oslo, Norway" />
+
+    {index && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <script is:inline>
+      (function () {
+        var m; try { m = localStorage.getItem("theme"); } catch (e) {}
+        var dark = m === "dark" || ((!m || m === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
+        var r = document.documentElement;
+        r.className = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      const root = document.documentElement;
+      const order = ["system", "light", "dark"];
+      const mq = matchMedia("(prefers-color-scheme: dark)");
+      const read = () => {
+        try { const v = localStorage.getItem("theme"); return order.includes(v!) ? v! : "system"; } catch { return "system"; }
+      };
+      let mode = read();
+      const btn = document.querySelector<HTMLButtonElement>("[data-theme-cycle]");
+      const apply = () => {
+        const dark = mode === "dark" || (mode === "system" && mq.matches);
+        root.className = dark ? "dark" : "light";
+        if (!btn) return;
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        btn.setAttribute("aria-label", `Theme: ${mode}. Switch to ${next}.`);
+        btn.title = btn.getAttribute("aria-label")!;
+        btn.querySelectorAll<HTMLElement>("[data-theme-icon]").forEach((i) => (i.hidden = i.dataset.themeIcon !== mode));
+      };
+      apply();
+      mq.addEventListener("change", () => mode === "system" && apply());
+      btn?.addEventListener("click", () => {
+        mode = order[(order.indexOf(mode) + 1) % 3];
+        try { localStorage.setItem("theme", mode); } catch {}
+        apply();
+      });
+      const toggle = document.querySelector<HTMLButtonElement>(".menu");
+      const menu = document.getElementById("menu");
+      toggle?.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(menu!.classList.toggle("open"))));
+      menu?.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) { menu.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Section from "../components/Section.astro";
+import Icon from "../components/Icon.astro";
+import { site, facts, about, stats, jobs, articleship, skills, education, faq } from "../data/profile";
+import { rich, asset } from "../lib/text";
+---
+<Base>
+  <Nav />
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Chartered Accountant (ICAI) · Oslo, Norway</p>
+          <h1>{site.name}</h1>
+          <p class="lead">Chartered Accountant specialising in <strong>IFRS financial reporting, audit and tax</strong>. Six years across Nepal, India and Australian client work, now in Oslo and open to finance roles in Norway.</p>
+          <div class="cta">
+            <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" />Email Shreeya</a>
+            <a class="link" href={asset(site.cv)} target="_blank" rel="noopener">Download CV (PDF)</a>
+            <a class="link ico-link" href={site.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+          </div>
+          <dl class="facts">
+            {facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={rich(v)} /></div>)}
+          </dl>
+        </div>
+        <img class="photo" src={asset(site.photo)} alt="Shreeya Kandel, Chartered Accountant based in Oslo, Norway" width="560" height="747" fetchpriority="high" />
+      </div>
+    </section>
+
+    <Section id="about" title="About">
+      {about.map((p) => <p set:html={rich(p)} />)}
+      <ul class="stats">{stats.map(([n, l]) => <li><strong>{n}</strong>{l}</li>)}</ul>
+    </Section>
+
+    <Section id="experience" title="Work experience">
+      {jobs.map((j) => (
+        <article class="job">
+          <h3>{j.role}</h3>
+          <p class="org" set:html={rich(j.org)} />
+          <p class="meta">{j.dates} · {j.place}</p>
+          <ul>{j.points.map((p) => <li set:html={rich(p)} />)}</ul>
+        </article>
+      ))}
+    </Section>
+
+    <Section id="clients" title="Articleship assignments">
+      <dl class="rows">
+        {articleship.map(([t, who, what]) => (
+          <div><dt>{t}<span set:html={rich(who)} /></dt><dd>{what}</dd></div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section id="skills" title="Skills">
+      <dl class="rows">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </Section>
+
+    <Section id="education" title="Qualification and education">
+      {education.map((e) => (
+        <article class="job">
+          <h3>{e.title}</h3>
+          <p class="org" set:html={rich(e.org)} />
+          <p class="meta">{e.meta}</p>
+        </article>
+      ))}
+    </Section>
+
+    <Section id="faq" title="Quick answers">
+      <div class="faq">
+        {faq.map(([q, a]) => <><h3>{q}</h3><p set:html={rich(a)} /></>)}
+      </div>
+    </Section>
+  </main>
+
+  <footer id="contact" class="foot">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">Hiring in Oslo or elsewhere in Norway? Email is the fastest way to reach me.</p>
+      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="web">Website: <a href={site.url}>{site.domain}</a></p>
+      <div class="cta">
+        <a class="link" href={asset(site.cv)} target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="link ico-link" href={site.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+      </div>
+      <div class="end"><p>Shreeya Kandel, Chartered Accountant, Oslo, Norway</p><p>References available on request</p></div>
+    </div>
+  </footer>
+</Base>
